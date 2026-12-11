@@ -1,0 +1,35 @@
+{
+  "name": "test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "bundle": "tsup src/index.ts --format esm --out-dir dist --clean",
+    "componentize": "componentize-js dist/index.js --wit wit --world-name greeter -o dist/greeter.component.wasm",
+    "transpile": "jco transpile dist/greeter.component.wasm -o dist/greeter-js",
+    "build": "pnpm run bundle && pnpm run componentize",
+    "build:all": "pnpm run build && pnpm run transpile",
+    "host": "pnpm run build:all && node scripts/mock-host.mjs",
+    "clean": "rimraf dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.28.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.28.0",
+  "type": "module",
+  "devDependencies": {
+    "@bytecodealliance/componentize-js": "^0.25.0",
+    "@bytecodealliance/jco": "^1.43.0",
+    "@bytecodealliance/preview2-shim": "^0.32.0",
+    "rimraf": "^6.1.4",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2"
+  }
+}

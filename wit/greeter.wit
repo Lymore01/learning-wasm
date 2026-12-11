@@ -1,0 +1,15 @@
+package lab:greeter@0.1.0;
+
+interface api {
+    record user-info {
+        name: string,
+        tier: string,
+    }
+
+    greet: func(user: user-info) -> string;
+    calculate-fee: func(amount-cents: u64, rate-bps: u32) -> u64;
+}
+
+world greeter {
+    export api;
+}
